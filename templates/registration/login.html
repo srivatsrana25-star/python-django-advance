@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | Django Advance{% endblock %}
+
+{% block content %}
+<div class="card form-card" style="max-width: 440px; margin: 2rem auto;">
+    <h1>Sign In</h1>
+    <p class="subtitle" style="margin-bottom: 1rem;">Log in to access protected views and add books.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Login</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Django Advance Assessments{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <div>
+        <h1>{{ page_title }}</h1>
+        <p class="subtitle">Topic-wise implementation of Assessments 1 through 5 in one runnable Django project.</p>
+    </div>
+</div>
+
+<div class="stats-row">
+    <div class="stat-box">
+        <div class="stat-label">Registered Students</div>
+        <div class="stat-value">{{ student_count }}</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-label">Books in Catalog</div>
+        <div class="stat-value">{{ book_count }}</div>
+    </div>
+</div>
+
+<div class="grid">
+    <section class="card">
+        <h2>Assessment 1: Setup &amp; Routing</h2>
+        <p class="subtitle">Project initialization, dynamic URL parameters, ALLOWED_HOSTS &amp; DEBUG.</p>
+        <ul class="link-list">
+            <li><a href="{% url 'myapp:hello' %}">Q1: Basic GET Route (/hello/)</a></li>
+            <li><a href="{% url 'myapp:student_detail' 42 %}">Q2: Dynamic Route (/students/42/)</a></li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Assessment 2: Models &amp; ORM</h2>
+        <p class="subtitle">Course/Student ForeignKey, migrations, Q filtering &amp; Avg aggregation.</p>
+        <ul class="link-list">
+            <li><a href="{% url 'myapp:student_list' %}">Q3 &amp; Q4: Students &amp; ORM Queries (/students/)</a></li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Assessment 3: Views, Forms &amp; CBVs</h2>
+        <p class="subtitle">FBV, ListView, CreateView with reverse_lazy, get_context_data().</p>
+        <ul class="link-list">
+            <li><a href="{% url 'myapp:book_list_fbv' %}">Q1: Book List FBV (/books/fbv/)</a></li>
+            <li><a href="{% url 'myapp:book_list_cbv' %}">Q2 &amp; Q4: BookListView CBV (/books/)</a></li>
+            <li><a href="{% url 'myapp:book_create' %}">Q3: BookCreateView (/books/create/)</a></li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Assessment 4: Templates &amp; Static</h2>
+        <p class="subtitle">Template inheritance, for/if tags, static CSS, custom template filters.</p>
+        <ul class="link-list">
+            <li><a href="{% url 'myapp:book_list_cbv' %}">See inherited layout, loops &amp; custom filters</a></li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Assessment 5: Admin &amp; Auth</h2>
+        <p class="subtitle">Superuser, ModelAdmin customization, @login_required &amp; LoginRequiredMixin.</p>
+        <ul class="link-list">
+            <li><a href="/admin/">Q1–Q3: Django Admin Panel (/admin/)</a></li>
+            <li><a href="{% url 'myapp:protected_dashboard' %}">Q4: @login_required FBV (/protected/)</a></li>
+            <li><a href="{% url 'myapp:book_create' %}">Q4: LoginRequiredMixin CBV (/books/create/)</a></li>
+        </ul>
+    </section>
+</div>
+{% endblock %}

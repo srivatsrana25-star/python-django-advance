@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Page Not Found (404) | Django Advance{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>404 &mdash; Page Not Found</h1>
+    <p class="subtitle">The page you requested could not be found. (Shown when <code>DEBUG = False</code>.)</p>
+    <p style="margin-top: 1rem;"><a href="{% url 'myapp:home' %}" class="btn">Return Home</a></p>
+</div>
+{% endblock %}

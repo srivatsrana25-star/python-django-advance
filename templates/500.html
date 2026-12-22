@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Server Error (500) | Django Advance{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>500 &mdash; Server Error</h1>
+    <p class="subtitle">An unexpected error occurred on the server. (Shown safely when <code>DEBUG = False</code>.)</p>
+    <p style="margin-top: 1rem;"><a href="{% url 'myapp:home' %}" class="btn">Return Home</a></p>
+</div>
+{% endblock %}

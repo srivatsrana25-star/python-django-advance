@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block title %}{{ page_title }} | Django Advance{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <div>
+        <h1>{{ page_title }}</h1>
+        <p class="subtitle">Rendered by: <strong>{{ view_type }}</strong></p>
+    </div>
+    <a href="{% url 'myapp:book_create' %}" class="btn">+ Add New Book</a>
+</div>
+
+<div class="stats-row">
+    <div class="stat-box">
+        <div class="stat-label">Total Books</div>
+        <div class="stat-value">{{ total_books }}</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-label">Available Now</div>
+        <div class="stat-value">{{ available_books }}</div>
+    </div>
+</div>
+
+<div class="card">
+    {% if total_books > 0 %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Genre</th>
+                    <th>Published</th>
+                    <th>Price</th>
+                    <th>Summary</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                    <tr>
+                        <td><strong>{{ book.title }}</strong><br><small class="subtitle">ISBN: {{ book.isbn }}</small></td>
+                        <td>{{ book.author }}</td>
+                        <td>{{ book.get_genre_display }}</td>
+                        <td>{{ book.published_date|format_date }}</td>
+                        <td>{{ book.price|currency }}</td>
+                        <td>{{ book.summary|truncate_words:10 }}</td>
+                        <td>
+                            {% if book.available %}
+                                <span class="badge badge-success">Available</span>
+                            {% else %}
+                                <span class="badge badge-danger">Out of Stock</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="empty-state">No books found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty-state">No books in the catalog yet. Log in and click <strong>+ Add New Book</strong> to create one.</p>
+    {% endif %}
+</div>
+{% endblock %}

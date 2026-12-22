@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Book | Django Advance{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <div>
+        <h1>Add a New Book</h1>
+        <p class="subtitle">Powered by generic <code>CreateView</code> with <code>LoginRequiredMixin</code> and <code>reverse_lazy</code>.</p>
+    </div>
+    <a href="{% url 'myapp:book_list_cbv' %}" class="btn btn-secondary">Back to Catalog</a>
+</div>
+
+<div class="card form-card">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Save Book</button>
+    </form>
+</div>
+{% endblock %}

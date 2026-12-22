@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} | Django Advance{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <div>
+        <h1>{{ page_title }}</h1>
+        <p class="subtitle">Protected by the <code>@login_required</code> decorator (Assessment 5, Q4).</p>
+    </div>
+</div>
+
+<div class="card">
+    <p>Welcome, <strong>{{ user.username }}</strong>! You are viewing a protected endpoint accessible only to authenticated users.</p>
+    <div class="stats-row">
+        <div class="stat-box">
+            <div class="stat-label">Books</div>
+            <div class="stat-value">{{ total_books }}</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Students</div>
+            <div class="stat-value">{{ total_students }}</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Avg Student Age</div>
+            <div class="stat-value">{{ average_age|floatformat:1 }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

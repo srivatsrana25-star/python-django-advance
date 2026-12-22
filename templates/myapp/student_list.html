@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} | Django Advance{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <div>
+        <h1>{{ page_title }}</h1>
+        <p class="subtitle">Demonstrates <code>filter(age__gte=18)</code>, <code>Q</code> objects, and <code>aggregate(Avg('age'))</code>.</p>
+    </div>
+</div>
+
+<div class="stats-row">
+    <div class="stat-box">
+        <div class="stat-label">Total Students</div>
+        <div class="stat-value">{{ age_stats.total_students }}</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-label">Average Age</div>
+        <div class="stat-value">{{ average_age|floatformat:1 }}</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-label">Min / Max Age</div>
+        <div class="stat-value">{{ age_stats.min_age|default:"-" }} / {{ age_stats.max_age|default:"-" }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>All Students</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Dynamic Route</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.age }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.course }}</td>
+                    <td><a href="{% url 'myapp:student_detail' student.id %}">View #{{ student.id }}</a></td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-state">No students registered yet. Add Course and Student records via <code>/admin/</code>.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h2>Students Aged 18+ (<code>age__gte=18</code>)</h2>
+        {% if adult_students %}
+            <ul class="link-list">
+                {% for student in adult_students %}
+                    <li>{{ student.name }} &mdash; {{ student.age }} yrs ({{ student.course.code }})</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-state">No matching adult students.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Q Object OR Filter (<code>18+ OR Python</code>)</h2>
+        {% if or_filtered_students %}
+            <ul class="link-list">
+                {% for student in or_filtered_students %}
+                    <li>{{ student.name }} &mdash; {{ student.age }} yrs ({{ student.course.name }})</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-state">No matching students.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
